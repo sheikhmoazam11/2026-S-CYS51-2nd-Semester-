@@ -1,0 +1,1019 @@
+// ===== Task 1  (save as Task_01.java) =====
+class volume{
+    String heading;
+ 
+    public volume(String heading) {
+        this.heading = heading;
+    }
+ 
+    void showAuthor(){
+        System.out.println("Hamza Qureshi");
+    }
+}
+class archive{
+    volume volRef;
+ 
+    public archive(volume volRef) {
+        this.volRef = volRef;
+    }
+ 
+    void printTitle(){
+        System.out.println(volRef.heading);
+    }
+ 
+    void showRoll(){
+        System.out.println("2026(S)-CYS-23");
+    }
+}
+public class Task_01 {
+    public static void main(String[] args) {
+        volume vol = new volume("Databases");
+        archive arc = new archive(vol);
+        arc.printTitle();
+        vol.showAuthor();
+        arc.showRoll();
+    }
+}
+ 
+ 
+ 
+// ===== Task 2  (save as Task_02.java) =====
+class faculty{
+    String profName;
+ 
+    public faculty(String profName) {
+        this.profName = profName;
+    }
+}
+class wing{
+    faculty fx;
+ 
+    public wing(faculty fx) {
+        this.fx = fx;
+    }
+ 
+    void displayName(){
+        System.out.println(fx.profName);
+    }
+}
+public class Task_02 {
+    public static void main(String[] args) {
+        faculty prof = new faculty("Sir Adeel");
+        wing block = new wing(prof);
+        block.displayName();
+    }
+}
+ 
+ 
+ 
+// ===== Task 3  (save as Task_03.java) =====
+class chamber{
+    String title;
+ 
+    public chamber(String title) {
+        this.title = title;
+    }
+ 
+    void showTag(){
+        System.out.println("FARHAN");
+    }
+}
+class residence{
+    chamber roomObj = new chamber("Farhan Malik");
+ 
+    void showChamber(){
+        System.out.println(roomObj.title);
+    }
+}
+public class Task_03 {
+    public static void main(String[] args) {
+        residence houseObj = new residence();
+        houseObj.showChamber();
+        houseObj.roomObj.showTag();
+    }
+}
+ 
+ 
+ 
+// ===== Task 4  (save as Task_04.java) =====
+import java.io.File;
+import java.io.IOException;
+import java.io.FileWriter;
+ 
+public class Task_04 {
+    public static void main(String[] args) throws IOException {
+        File outFile = new File("saved_notes.txt");
+        outFile.createNewFile();
+    }
+}
+ 
+ 
+ 
+// ===== Task 5  (save as Task1.java)  [folder: Assignment lab 7 tasks] =====
+import java.util.ArrayList;
+import java.util.List;
+ 
+class BankSystem {
+    private String bname;
+    private List<Customer> custs;
+    private List<BankAcct> accs;
+}
+ 
+class Customer {
+}
+ 
+class BankAcct {
+}
+ 
+public class Task1 {
+    public static void main(String[] args) {
+        BankSystem bk = new BankSystem();
+        System.out.println("Task 1: Bank class created.");
+    }
+}
+ 
+ 
+ 
+// ===== Task 6  (save as Task2.java)  [folder: Assignment lab 7 tasks] =====
+class BankAcct {
+    private String number;
+    private float cash;
+    private Customer master;
+    private static int accTotal = 0;
+}
+ 
+class Customer {
+}
+ 
+public class Task2 {
+    public static void main(String[] args) {
+        BankAcct ac = new BankAcct();
+        System.out.println("Task 2: Account class created.");
+    }
+}
+ 
+ 
+ 
+// ===== Task 7  (save as Task3.java)  [folder: Assignment lab 7 tasks] =====
+import java.util.ArrayList;
+import java.util.List;
+ 
+class Customer {
+    private String cid;
+    private Individual profile;
+    private List<BankAcct> accs;
+    private static int custTotal = 0;
+}
+ 
+class Individual {
+}
+ 
+class BankAcct {
+}
+ 
+public class Task3 {
+    public static void main(String[] args) {
+        Customer cl = new Customer();
+        System.out.println("Task 3: Client class created.");
+    }
+}
+ 
+ 
+ 
+// ===== Task 8  (save as Task4.java)  [folder: Assignment lab 7 tasks] =====
+class Individual {
+    private String pName;
+    private String nic;
+    private String cell;
+}
+ 
+public class Task4 {
+    public static void main(String[] args) {
+        Individual pers = new Individual();
+        System.out.println("Task 4: Person class created.");
+    }
+}
+ 
+ 
+ 
+// ===== Task 9  (save as Task5.java)  [folder: Assignment lab 7 tasks] =====
+import java.util.ArrayList;
+import java.util.List;
+ 
+class Individual {
+    private String pName;
+    private String nic;
+    private String cell;
+ 
+    public Individual(String pName, String nic, String cell) {
+        this.pName = pName;
+        this.nic = nic;
+        this.cell = cell;
+    }
+ 
+    public String getFullName() { return pName; }
+    public void setFullName(String pName) { this.pName = pName; }
+ 
+    public String getIdCard() { return nic; }
+    public void setIdCard(String nic) { this.nic = nic; }
+ 
+    public String getMobileNo() { return cell; }
+    public void setMobileNo(String cell) { this.cell = cell; }
+ 
+    @Override
+    public String toString() {
+        return "Name: " + pName + ", CNIC: " + nic + ", Phone: " + cell;
+    }
+}
+ 
+class BankAcct {
+    private String number;
+    private float cash;
+    private Customer master;
+    private static int accTotal = 0;
+ 
+    public BankAcct(String number, float cash, Customer master) {
+        this.number = number;
+        this.cash = cash;
+        this.master = master;
+        accTotal++;
+    }
+ 
+    public String getAcctNum() { return number; }
+    public void setAcctNum(String number) { this.number = number; }
+ 
+    public float getBalance() { return cash; }
+    public void setBalance(float cash) { this.cash = cash; }
+ 
+    public Customer getOwner() { return master; }
+    public void setOwner(Customer master) { this.master = master; }
+ 
+    public static int getTotalAccts() { return accTotal; }
+ 
+    @Override
+    public String toString() {
+        return "Account No: " + number + ", Amount: " + cash;
+    }
+}
+ 
+class Customer {
+    private String cid;
+    private Individual profile;
+    private List<BankAcct> accs;
+    private static int custTotal = 0;
+ 
+    public Customer(Individual profile) {
+        custTotal++;
+        this.cid = "C" + custTotal;
+        this.profile = profile;
+        this.accs = new ArrayList<>();
+    }
+ 
+    public String getCustId() { return cid; }
+    public void setCustId(String cid) { this.cid = cid; }
+ 
+    public Individual getInfo() { return profile; }
+    public void setInfo(Individual profile) { this.profile = profile; }
+ 
+    public List<BankAcct> getAcctList() { return accs; }
+    public void setAcctList(List<BankAcct> accs) { this.accs = accs; }
+ 
+    public static int getTotalCusts() { return custTotal; }
+ 
+    @Override
+    public String toString() {
+        return "Client Id: " + cid + "\n" + profile;
+    }
+}
+ 
+class BankSystem {
+    private String bname;
+    private List<Customer> custs;
+    private List<BankAcct> accs;
+ 
+    public BankSystem(String bname) {
+        this.bname = bname;
+        this.custs = new ArrayList<>();
+        this.accs = new ArrayList<>();
+    }
+ 
+    public String getBankTitle() { return bname; }
+    public void setBankTitle(String bname) { this.bname = bname; }
+ 
+    public List<Customer> getCustomerList() { return custs; }
+    public void setCustomerList(List<Customer> custs) { this.custs = custs; }
+ 
+    public List<BankAcct> getAcctList() { return accs; }
+    public void setAcctList(List<BankAcct> accs) { this.accs = accs; }
+ 
+    @Override
+    public String toString() {
+        return "Bank: " + bname + ", Clients: " + custs.size() + ", Accounts: " + accs.size();
+    }
+}
+ 
+public class Task5 {
+    public static void main(String[] args) {
+        Individual pers = new Individual("Farhan", "34101-5550123-9", "0345-5550123");
+        Customer cl = new Customer(pers);
+        BankAcct ac = new BankAcct("P301", 9500, cl);
+        BankSystem bk = new BankSystem("Faisal Commerce Bank");
+ 
+        System.out.println(pers);
+        System.out.println(cl);
+        System.out.println(ac);
+        System.out.println(bk);
+ 
+        pers.setFullName("Farhan Malik");
+        System.out.println("New name: " + pers.getFullName());
+    }
+}
+ 
+ 
+ 
+// ===== Task 10  (save as Task6.java)  [folder: Assignment lab 7 tasks] =====
+import java.util.ArrayList;
+import java.util.List;
+ 
+class Individual {
+    private String pName;
+    private String nic;
+    private String cell;
+ 
+    public Individual(String pName, String nic, String cell) {
+        this.pName = pName;
+        this.nic = nic;
+        this.cell = cell;
+    }
+ 
+    public String getFullName() { return pName; }
+    public void setFullName(String pName) { this.pName = pName; }
+ 
+    public String getIdCard() { return nic; }
+    public void setIdCard(String nic) { this.nic = nic; }
+ 
+    public String getMobileNo() { return cell; }
+    public void setMobileNo(String cell) { this.cell = cell; }
+ 
+    @Override
+    public String toString() {
+        return "Name: " + pName + ", CNIC: " + nic + ", Phone: " + cell;
+    }
+}
+ 
+class BankAcct {
+    private String number;
+    private float cash;
+    private Customer master;
+    private static int accTotal = 0;
+ 
+    public BankAcct(String number, float cash, Customer master) {
+        this.number = number;
+        this.cash = cash;
+        this.master = master;
+        accTotal++;
+    }
+ 
+    public String getAcctNum() { return number; }
+    public void setAcctNum(String number) { this.number = number; }
+ 
+    public float getBalance() { return cash; }
+    public void setBalance(float cash) { this.cash = cash; }
+ 
+    public Customer getOwner() { return master; }
+    public void setOwner(Customer master) { this.master = master; }
+ 
+    public static int getTotalAccts() { return accTotal; }
+ 
+    public float cashOut(float money) {
+        if (money <= 0) {
+            System.out.println("Invalid amount.");
+        } else if (money > this.cash) {
+            System.out.println("Not enough balance in account " + number);
+        } else {
+            this.cash = this.cash - money;
+        }
+        return this.cash;
+    }
+ 
+    public float cashIn(float money) {
+        if (money <= 0) {
+            System.out.println("Invalid amount.");
+        } else {
+            this.cash = this.cash + money;
+        }
+        return this.cash;
+    }
+ 
+    @Override
+    public String toString() {
+        return "Account No: " + number + ", Amount: " + cash;
+    }
+}
+ 
+class Customer {
+    private String cid;
+    private Individual profile;
+    private List<BankAcct> accs;
+    private static int custTotal = 0;
+ 
+    public Customer(Individual profile) {
+        custTotal++;
+        this.cid = "C" + custTotal;
+        this.profile = profile;
+        this.accs = new ArrayList<>();
+    }
+ 
+    public String getCustId() { return cid; }
+    public void setCustId(String cid) { this.cid = cid; }
+ 
+    public Individual getInfo() { return profile; }
+    public void setInfo(Individual profile) { this.profile = profile; }
+ 
+    public List<BankAcct> getAcctList() { return accs; }
+    public void setAcctList(List<BankAcct> accs) { this.accs = accs; }
+ 
+    public static int getTotalCusts() { return custTotal; }
+ 
+    public void linkAccount(BankAcct ac) {
+        accs.add(ac);
+    }
+ 
+    private BankAcct locateAccount(String no) {
+        for (BankAcct ac : accs) {
+            if (ac.getAcctNum().equals(no)) {
+                return ac;
+            }
+        }
+        return null;
+    }
+ 
+    public float computeTotal() {
+        float tot = 0;
+        for (BankAcct ac : accs) {
+            tot = tot + ac.getBalance();
+        }
+        return tot;
+    }
+ 
+    public void cashOut(float money, String no) {
+        BankAcct ac = locateAccount(no);
+        if (ac == null) {
+            System.out.println("Account " + no + " not found for this client.");
+        } else {
+            float rest = ac.cashOut(money);
+            System.out.println("Remaining amount in " + no + ": " + rest);
+        }
+    }
+ 
+    public void cashIn(float money, String no) {
+        BankAcct ac = locateAccount(no);
+        if (ac == null) {
+            System.out.println("Account " + no + " not found for this client.");
+        } else {
+            float now = ac.cashIn(money);
+            System.out.println("Current amount in " + no + ": " + now);
+        }
+    }
+ 
+    @Override
+    public String toString() {
+        String txt = "Client Id: " + cid + "\n" + profile + "\nAccounts:\n";
+        if (accs.isEmpty()) {
+            txt = txt + "  (no accounts)\n";
+        }
+        for (BankAcct ac : accs) {
+            txt = txt + "  " + ac.getAcctNum() + " -> " + ac.getBalance() + "\n";
+        }
+        return txt;
+    }
+}
+ 
+class BankSystem {
+    private String bname;
+    private List<Customer> custs;
+    private List<BankAcct> accs;
+ 
+    public BankSystem(String bname) {
+        this.bname = bname;
+        this.custs = new ArrayList<>();
+        this.accs = new ArrayList<>();
+    }
+ 
+    public String getBankTitle() { return bname; }
+    public void setBankTitle(String bname) { this.bname = bname; }
+ 
+    public List<Customer> getCustomerList() { return custs; }
+    public void setCustomerList(List<Customer> custs) { this.custs = custs; }
+ 
+    public List<BankAcct> getAcctList() { return accs; }
+    public void setAcctList(List<BankAcct> accs) { this.accs = accs; }
+ 
+    @Override
+    public String toString() {
+        return "Bank: " + bname + ", Clients: " + custs.size() + ", Accounts: " + accs.size();
+    }
+}
+ 
+public class Task6 {
+    public static void main(String[] args) {
+        Individual pers = new Individual("Farhan", "34101-5550123-9", "0345-5550123");
+        Customer cl = new Customer(pers);
+        cl.linkAccount(new BankAcct("P301", 9500, cl));
+        cl.linkAccount(new BankAcct("P302", 6100, cl));
+        System.out.println(cl);
+ 
+        cl.cashIn(1200, "P301");
+        cl.cashOut(900, "P302");
+        cl.cashOut(77777, "P302");
+        cl.cashIn(350, "P999");
+        System.out.println("Total amount of client: " + cl.computeTotal());
+        System.out.println();
+        System.out.println(cl);
+    }
+}
+ 
+ 
+ 
+// ===== Task 11  (save as Task7.java)  [folder: Assignment lab 7 tasks] =====
+import java.util.ArrayList;
+import java.util.List;
+ 
+class Individual {
+    private String pName;
+    private String nic;
+    private String cell;
+ 
+    public Individual(String pName, String nic, String cell) {
+        this.pName = pName;
+        this.nic = nic;
+        this.cell = cell;
+    }
+ 
+    public String getFullName() { return pName; }
+    public void setFullName(String pName) { this.pName = pName; }
+ 
+    public String getIdCard() { return nic; }
+    public void setIdCard(String nic) { this.nic = nic; }
+ 
+    public String getMobileNo() { return cell; }
+    public void setMobileNo(String cell) { this.cell = cell; }
+ 
+    @Override
+    public String toString() {
+        return "Name: " + pName + ", CNIC: " + nic + ", Phone: " + cell;
+    }
+}
+ 
+class BankAcct {
+    private String number;
+    private float cash;
+    private Customer master;
+    private static int accTotal = 0;
+ 
+    public BankAcct(String number, float cash, Customer master) {
+        this.number = number;
+        this.cash = cash;
+        this.master = master;
+        accTotal++;
+    }
+ 
+    public String getAcctNum() { return number; }
+    public void setAcctNum(String number) { this.number = number; }
+ 
+    public float getBalance() { return cash; }
+    public void setBalance(float cash) { this.cash = cash; }
+ 
+    public Customer getOwner() { return master; }
+    public void setOwner(Customer master) { this.master = master; }
+ 
+    public static int getTotalAccts() { return accTotal; }
+ 
+    public float cashOut(float money) {
+        if (money <= 0) {
+            System.out.println("Invalid amount.");
+        } else if (money > this.cash) {
+            System.out.println("Not enough balance in account " + number);
+        } else {
+            this.cash = this.cash - money;
+        }
+        return this.cash;
+    }
+ 
+    public float cashIn(float money) {
+        if (money <= 0) {
+            System.out.println("Invalid amount.");
+        } else {
+            this.cash = this.cash + money;
+        }
+        return this.cash;
+    }
+ 
+    @Override
+    public String toString() {
+        return "Account No: " + number + ", Amount: " + cash
+                + ", Holder: " + master.getInfo().getFullName();
+    }
+}
+ 
+class Customer {
+    private String cid;
+    private Individual profile;
+    private List<BankAcct> accs;
+    private static int custTotal = 0;
+ 
+    public Customer(Individual profile) {
+        custTotal++;
+        this.cid = "C" + custTotal;
+        this.profile = profile;
+        this.accs = new ArrayList<>();
+    }
+ 
+    public String getCustId() { return cid; }
+    public void setCustId(String cid) { this.cid = cid; }
+ 
+    public Individual getInfo() { return profile; }
+    public void setInfo(Individual profile) { this.profile = profile; }
+ 
+    public List<BankAcct> getAcctList() { return accs; }
+    public void setAcctList(List<BankAcct> accs) { this.accs = accs; }
+ 
+    public static int getTotalCusts() { return custTotal; }
+ 
+    public void linkAccount(BankAcct ac) {
+        accs.add(ac);
+    }
+ 
+    private BankAcct locateAccount(String no) {
+        for (BankAcct ac : accs) {
+            if (ac.getAcctNum().equals(no)) {
+                return ac;
+            }
+        }
+        return null;
+    }
+ 
+    public float computeTotal() {
+        float tot = 0;
+        for (BankAcct ac : accs) {
+            tot = tot + ac.getBalance();
+        }
+        return tot;
+    }
+ 
+    public void cashOut(float money, String no) {
+        BankAcct ac = locateAccount(no);
+        if (ac == null) {
+            System.out.println("Account " + no + " not found for this client.");
+        } else {
+            float rest = ac.cashOut(money);
+            System.out.println("Remaining amount in " + no + ": " + rest);
+        }
+    }
+ 
+    public void cashIn(float money, String no) {
+        BankAcct ac = locateAccount(no);
+        if (ac == null) {
+            System.out.println("Account " + no + " not found for this client.");
+        } else {
+            float now = ac.cashIn(money);
+            System.out.println("Current amount in " + no + ": " + now);
+        }
+    }
+ 
+    @Override
+    public String toString() {
+        String txt = "Client Id: " + cid + "\n" + profile + "\nAccounts:\n";
+        if (accs.isEmpty()) {
+            txt = txt + "  (no accounts)\n";
+        }
+        for (BankAcct ac : accs) {
+            txt = txt + "  " + ac.getAcctNum() + " -> " + ac.getBalance() + "\n";
+        }
+        return txt;
+    }
+}
+ 
+class BankSystem {
+    private String bname;
+    private List<Customer> custs;
+    private List<BankAcct> accs;
+ 
+    public BankSystem(String bname) {
+        this.bname = bname;
+        this.custs = new ArrayList<>();
+        this.accs = new ArrayList<>();
+    }
+ 
+    public String getBankTitle() { return bname; }
+    public void setBankTitle(String bname) { this.bname = bname; }
+ 
+    public List<Customer> getCustomerList() { return custs; }
+    public void setCustomerList(List<Customer> custs) { this.custs = custs; }
+ 
+    public List<BankAcct> getAcctList() { return accs; }
+    public void setAcctList(List<BankAcct> accs) { this.accs = accs; }
+ 
+    @Override
+    public String toString() {
+        return "Bank: " + bname + ", Clients: " + custs.size() + ", Accounts: " + accs.size();
+    }
+}
+ 
+public class Task7 {
+    public static void main(String[] args) {
+        Individual pers = new Individual("Maryam", "34101-8880456-6", "0312-8880456");
+        Customer cl = new Customer(pers);
+        BankAcct ac = new BankAcct("P401", 18000, cl);
+        System.out.println(ac);
+ 
+        System.out.println("After deposit of 2500: " + ac.cashIn(2500));
+        System.out.println("After withdraw of 650: " + ac.cashOut(650));
+        System.out.println("Try withdraw of 90000:");
+        System.out.println("Amount now: " + ac.cashOut(90000));
+        System.out.println(ac);
+    }
+}
+ 
+ 
+ 
+// ===== Task 12  (save as Task8.java)  [folder: Assignment lab 7 tasks] =====
+import java.util.ArrayList;
+import java.util.List;
+ 
+class Individual {
+    private String pName;
+    private String nic;
+    private String cell;
+ 
+    public Individual(String pName, String nic, String cell) {
+        this.pName = pName;
+        this.nic = nic;
+        this.cell = cell;
+    }
+ 
+    public String getFullName() { return pName; }
+    public void setFullName(String pName) { this.pName = pName; }
+ 
+    public String getIdCard() { return nic; }
+    public void setIdCard(String nic) { this.nic = nic; }
+ 
+    public String getMobileNo() { return cell; }
+    public void setMobileNo(String cell) { this.cell = cell; }
+ 
+    @Override
+    public String toString() {
+        return "Name: " + pName + ", CNIC: " + nic + ", Phone: " + cell;
+    }
+}
+ 
+class BankAcct {
+    private String number;
+    private float cash;
+    private Customer master;
+    private static int accTotal = 0;
+ 
+    public BankAcct(String number, float cash, Customer master) {
+        this.number = number;
+        this.cash = cash;
+        this.master = master;
+        accTotal++;
+    }
+ 
+    public String getAcctNum() { return number; }
+    public void setAcctNum(String number) { this.number = number; }
+ 
+    public float getBalance() { return cash; }
+    public void setBalance(float cash) { this.cash = cash; }
+ 
+    public Customer getOwner() { return master; }
+    public void setOwner(Customer master) { this.master = master; }
+ 
+    public static int getTotalAccts() { return accTotal; }
+ 
+    public float cashOut(float money) {
+        if (money <= 0) {
+            System.out.println("Invalid amount.");
+        } else if (money > this.cash) {
+            System.out.println("Not enough balance in account " + number);
+        } else {
+            this.cash = this.cash - money;
+        }
+        return this.cash;
+    }
+ 
+    public float cashIn(float money) {
+        if (money <= 0) {
+            System.out.println("Invalid amount.");
+        } else {
+            this.cash = this.cash + money;
+        }
+        return this.cash;
+    }
+ 
+    @Override
+    public String toString() {
+        return "Account No: " + number + ", Amount: " + cash
+                + ", Holder: " + master.getInfo().getFullName();
+    }
+}
+ 
+class Customer {
+    private String cid;
+    private Individual profile;
+    private List<BankAcct> accs;
+    private static int custTotal = 0;
+ 
+    public Customer(Individual profile) {
+        custTotal++;
+        this.cid = "C" + custTotal;
+        this.profile = profile;
+        this.accs = new ArrayList<>();
+    }
+ 
+    public String getCustId() { return cid; }
+    public void setCustId(String cid) { this.cid = cid; }
+ 
+    public Individual getInfo() { return profile; }
+    public void setInfo(Individual profile) { this.profile = profile; }
+ 
+    public List<BankAcct> getAcctList() { return accs; }
+    public void setAcctList(List<BankAcct> accs) { this.accs = accs; }
+ 
+    public static int getTotalCusts() { return custTotal; }
+ 
+    public void linkAccount(BankAcct ac) {
+        accs.add(ac);
+    }
+ 
+    private BankAcct locateAccount(String no) {
+        for (BankAcct ac : accs) {
+            if (ac.getAcctNum().equals(no)) {
+                return ac;
+            }
+        }
+        return null;
+    }
+ 
+    public float computeTotal() {
+        float tot = 0;
+        for (BankAcct ac : accs) {
+            tot = tot + ac.getBalance();
+        }
+        return tot;
+    }
+ 
+    public void cashOut(float money, String no) {
+        BankAcct ac = locateAccount(no);
+        if (ac == null) {
+            System.out.println("Account " + no + " not found for this client.");
+        } else {
+            float rest = ac.cashOut(money);
+            System.out.println("Remaining amount in " + no + ": " + rest);
+        }
+    }
+ 
+    public void cashIn(float money, String no) {
+        BankAcct ac = locateAccount(no);
+        if (ac == null) {
+            System.out.println("Account " + no + " not found for this client.");
+        } else {
+            float now = ac.cashIn(money);
+            System.out.println("Current amount in " + no + ": " + now);
+        }
+    }
+ 
+    @Override
+    public String toString() {
+        String txt = "Client Id: " + cid + "\n" + profile + "\nAccounts:\n";
+        if (accs.isEmpty()) {
+            txt = txt + "  (no accounts)\n";
+        }
+        for (BankAcct ac : accs) {
+            txt = txt + "  " + ac.getAcctNum() + " -> " + ac.getBalance() + "\n";
+        }
+        return txt;
+    }
+}
+ 
+class BankSystem {
+    private String bname;
+    private List<Customer> custs;
+    private List<BankAcct> accs;
+ 
+    public BankSystem(String bname) {
+        this.bname = bname;
+        this.custs = new ArrayList<>();
+        this.accs = new ArrayList<>();
+    }
+ 
+    public String getBankTitle() { return bname; }
+    public void setBankTitle(String bname) { this.bname = bname; }
+ 
+    public List<Customer> getCustomerList() { return custs; }
+    public void setCustomerList(List<Customer> custs) { this.custs = custs; }
+ 
+    public List<BankAcct> getAcctList() { return accs; }
+    public void setAcctList(List<BankAcct> accs) { this.accs = accs; }
+ 
+    @Override
+    public String toString() {
+        return "Bank: " + bname + ", Clients: " + custs.size() + ", Accounts: " + accs.size();
+    }
+ 
+    public Customer registerCustomer(Individual pers) {
+        Customer cl = new Customer(pers);
+        custs.add(cl);
+        return cl;
+    }
+ 
+    public BankAcct openAccount(String no, float bal, Customer cl) {
+        BankAcct ac = new BankAcct(no, bal, cl);
+        accs.add(ac);
+        cl.linkAccount(ac);
+        return ac;
+    }
+ 
+    public BankAcct findAccountById(String no) {
+        for (BankAcct ac : accs) {
+            if (ac.getAcctNum().equals(no)) {
+                return ac;
+            }
+        }
+        return null;
+    }
+ 
+    public Boolean deleteCustomer(String no) {
+        Customer hit = null;
+        for (Customer cl : custs) {
+            if (cl.getCustId().equals(no)) {
+                hit = cl;
+            }
+        }
+        if (hit == null) {
+            return false;
+        }
+        accs.removeAll(hit.getAcctList());
+        custs.remove(hit);
+        return true;
+    }
+ 
+    public float computeTotal() {
+        float tot = 0;
+        for (BankAcct ac : accs) {
+            tot = tot + ac.getBalance();
+        }
+        return tot;
+    }
+ 
+    public Customer findCustomerByCnic(String nic) {
+        for (Customer cl : custs) {
+            if (cl.getInfo().getIdCard().equals(nic)) {
+                return cl;
+            }
+        }
+        return null;
+    }
+}
+ 
+public class Task8 {
+    public static void main(String[] args) {
+        BankSystem bk = new BankSystem("Faisal Commerce Bank");
+ 
+        Customer farhan = bk.registerCustomer(new Individual("Farhan", "34101-5550123-9", "0345-5550123"));
+        Customer maryam = bk.registerCustomer(new Individual("Maryam", "34101-8880456-6", "0312-8880456"));
+ 
+        bk.openAccount("P301", 9500, farhan);
+        bk.openAccount("P302", 6100, farhan);
+        bk.openAccount("P401", 18000, maryam);
+ 
+        System.out.println(bk);
+        System.out.println("\n--- Clients ---");
+        System.out.println(farhan);
+        System.out.println(maryam);
+ 
+        System.out.println("--- Deposit and withdraw ---");
+        farhan.cashIn(1200, "P301");
+        farhan.cashOut(900, "P302");
+        farhan.cashOut(77777, "P302");
+        farhan.cashIn(350, "P999");
+ 
+        System.out.println("\n--- Totals ---");
+        System.out.println("Farhan total: " + farhan.computeTotal());
+        System.out.println("Bank total: " + bk.computeTotal());
+ 
+        System.out.println("\n--- Search ---");
+        BankAcct accFound = bk.findAccountById("P401");
+        System.out.println(accFound);
+        System.out.println(bk.findAccountById("P000"));
+        Customer clFound = bk.findCustomerByCnic("34101-8880456-6");
+        System.out.println(clFound);
+ 
+        System.out.println("--- Remove client ---");
+        System.out.println("Removed Farhan: " + bk.deleteCustomer(farhan.getCustId()));
+        System.out.println("Removed again: " + bk.deleteCustomer(farhan.getCustId()));
+        System.out.println(bk);
+        System.out.println("Bank total now: " + bk.computeTotal());
+        System.out.println("P301 still in bank? " + (bk.findAccountById("P301") != null));
+    }
+}
