@@ -1,0 +1,106 @@
+// ===== Task 1  (save as Task1.java) =====
+public class Task1 {
+    static void main(String[] args) {
+        System.out.println("Good Day Java");
+    }
+}
+ 
+ 
+ 
+// ===== Task 2  (save as Task2.java) =====
+public class Task2 {
+    static class GreetMsg {
+        String runMsg() {
+            System.out.println("Good Day Java");
+            return null;
+        }
+    }
+    void main(String[] args) {
+        GreetMsg holder = new GreetMsg();
+        String answer = holder.runMsg();
+        System.out.println(answer);
+    }
+}
+ 
+ 
+ 
+// ===== Task 3  (save as encapsulation.java) =====
+class m{
+    private String ownerName;
+    private int ownerAge;
+ 
+    public String getIdCode() {
+        return nationalId;
+    }
+ 
+    public void setIdCode(String nationalId) {
+        this.nationalId = nationalId;
+    }
+ 
+    private String nationalId;
+}
+public class encapsulation {
+    static void main(String[] args) {
+        m entity = new m();
+        entity.setIdCode("611019876543210");
+        System.out.println(entity.getIdCode());
+    }
+}
+ 
+ 
+ 
+// ===== Task 4  (save as lab3.java) =====
+import org.w3c.dom.ls.LSOutput;
+ 
+class greet {
+    void sayHi(){
+        System.out.println("Good Day Java");
+    }
+}
+class buddies{
+    String pal;
+    buddies(String nm){
+        pal = nm;
+    }
+    void show(){
+        System.out.println("Friend" + " " + pal);
+    }
+}
+public class lab3{
+    static void main(String[] args) {
+        greet hello = new greet();
+        hello.sayHi();
+ 
+        buddies c1 = new buddies("Farhan");
+        buddies c2 = new buddies("Saad");
+        buddies c3 = new buddies("Sir Nadeem");
+        buddies c4 = new buddies("Taha");
+        buddies c5 = new buddies("Maybe later");
+        c1.show();
+        c2.show();
+        c3.show();
+        c4.show();
+        c5.show();
+    }
+}
+ 
+ 
+ 
+// ===== Task 5  (save as test1.java) =====
+class p{
+    private String holderName;
+    private int holderAge;
+ 
+    public String getIdCode() {
+        return cnicCode;
+    }
+    private String cnicCode;
+}
+ 
+public class test1 {
+    static void main(String[] args) {
+        p person = new p();
+        person.cnicCode = "611019876543210";
+        System.out.println(person.getIdCode());
+    }
+}
