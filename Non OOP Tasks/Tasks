@@ -1,0 +1,1132 @@
+//Task 1
+//import java.util.Scanner;
+//
+//public class Main{
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter an integer: ");
+//        int n = sc.nextInt();
+//        if ((n & 1) == 0) {
+//            System.out.println(n + " is Even");
+//        } else {
+//            System.out.println(n + " is Odd");
+//        }
+//    }
+//}
+
+//Task 2
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter first number (a): ");
+//        int a = sc.nextInt();
+//        System.out.print("Enter second number (b): ");
+//        int b = sc.nextInt();
+//
+//        System.out.println("Before swapping: a = " + a + ", b = " + b);
+//        a = a ^ b;
+//        b = a ^ b;
+//        a = a ^ b;
+//
+//        System.out.println("After swapping:  a = " + a + ", b = " + b);
+//    }
+//}
+
+//Task 3
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter three numbers: ");
+//        int a = sc.nextInt();
+//        int b = sc.nextInt();
+//        int c = sc.nextInt();
+//
+//        int median;
+//        if ((a >= b && a <= c) || (a <= b && a >= c)) {
+//            median = a;
+//        } else if ((b >= a && b <= c) || (b <= a && b >= c)) {
+//            median = b;
+//        } else {
+//            median = c;
+//        }
+//
+//        System.out.println("Median (middle) number = " + median);
+//    }
+//}
+
+//Task 5
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter n: ");
+//        int n = sc.nextInt();
+//
+//        for (int i = 1; i <= n; i++) {
+//            for (int j = 1; j <= i; j++) {
+//                System.out.print(i);
+//            }
+//            System.out.println();
+//        }
+//    }
+//}
+
+//Task 6
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter an integer: ");
+//        long n = sc.nextLong();
+//        if (n == 0) {
+//            System.out.println("Reversed digits: 0");
+//            return;
+//        }
+//        System.out.print("Reversed digits: ");
+//        if (n < 0) {
+//            System.out.print("-");
+//            n = -n;
+//        }
+//
+//        while (n > 0) {
+//            System.out.print(n % 10);
+//            n = n / 10;
+//        }
+//        System.out.println();
+//    }
+//}
+
+//Task 7
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static int digitSum(int n) {
+//        int sum = 0;
+//        while (n > 0) {
+//            sum += n % 10;
+//            n = n / 10;
+//        }
+//        return sum;
+//    }
+//
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter a number: ");
+//        int n = Math.abs(sc.nextInt());
+//
+//        System.out.print(n);
+//        while (n > 9) {
+//            n = digitSum(n);
+//            System.out.print(" -> " + n);
+//        }
+//        System.out.println();
+//        System.out.println("Single digit result = " + n);
+//    }
+//}
+
+//Task 9
+//public class Main {
+//    public static boolean isPrime(int n) {
+//        if (n < 2) {
+//            return false;
+//        }
+//        for (int i = 2; i * i <= n; i++) {
+//            if (n % i == 0) {
+//                return false;
+//            }
+//        }
+//        return true;
+//    }
+//
+//    public static void main() {
+//        System.out.println("Prime numbers from 1 to 100:");
+//        for (int i = 1; i <= 100; i++) {
+//            if (isPrime(i)) {
+//                System.out.print(i + " ");
+//            }
+//        }
+//        System.out.println();
+//    }
+//}
+
+//Task 10
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter a string: ");
+//        String s = sc.nextLine();
+//
+//        int vowels = 0, consonants = 0, digits = 0, others = 0;
+//        for (int i = 0; i < s.length(); i++) {
+//            char ch = s.charAt(i);
+//            if (Character.isLetter(ch)) {
+//                if ("aeiouAEIOU".indexOf(ch) != -1) {
+//                    vowels++;
+//                } else {
+//                    consonants++;
+//                }
+//            } else if (Character.isDigit(ch)) {
+//                digits++;
+//            } else {
+//                others++;
+//            }
+//        }
+//
+//        System.out.println("Vowels     : " + vowels);
+//        System.out.println("Consonants : " + consonants);
+//        System.out.println("Digits     : " + digits);
+//        System.out.println("Others     : " + others);
+//    }
+//}
+
+//Task 11
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("How many Fibonacci numbers (N)? ");
+//        int n = sc.nextInt();
+//      long a = 0, b = 1, next;
+//        for (int i = 0; i < n; i++) {
+//            System.out.print(a + " ");
+//            next = a + b;
+//            a = b;
+//            b = next;
+//        }
+//        System.out.println();
+//    }
+//}
+
+//Task 12
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static boolean isAlnum(String s, int i) {
+//        return Character.isLetterOrDigit(s.charAt(i));
+//    }
+//
+//    public static boolean isPalindrome(String s) {
+//        int left = 0, right = s.length() - 1;
+//
+//        while (left < right) {// Skip spaces and punctuation from both sides
+//            while (left < right && !isAlnum(s, left)) {
+//                left++;
+//            }
+//            while (left < right && !isAlnum(s, right)) {
+//                right--;
+//            }
+//            // Compare ignoring case
+//            char x = Character.toLowerCase(s.charAt(left));
+//            char y = Character.toLowerCase(s.charAt(right));
+//            if (x != y) {
+//                return false;
+//            }
+//            left++;
+//            right--;
+//        }
+//        return true;
+//    }
+//
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter a string: ");
+//        String s = sc.nextLine();
+//
+//        System.out.println("Is palindrome? " + isPalindrome(s));
+//    }
+//}
+
+//Task 14
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        int[] arr = new int[10];
+//        System.out.println("Enter 10 integers:");
+//        for (int i = 0; i < arr.length; i++) {
+//            arr[i] = sc.nextInt();
+//        }
+//
+//        long largest = Long.MIN_VALUE;
+//        long second = Long.MIN_VALUE;
+//
+//        for (int i = 0; i < arr.length; i++) {
+//            if (arr[i] > largest) {
+//                second = largest;
+//                largest = arr[i];
+//            } else if (arr[i] != largest && arr[i] > second) {
+//                second = arr[i];
+//            }
+//        }
+//
+//        System.out.println("Largest value        : " + largest);
+//        if (second == Long.MIN_VALUE) {
+//            System.out.println("Second largest value : none (all equal)");
+//        } else {
+//            System.out.println("Second largest value : " + second);
+//        }
+//    }
+//}
+
+//Task 15
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void reverse(int[] arr, int from, int to) {
+//        while (from < to) {
+//            int temp = arr[from];
+//            arr[from] = arr[to];
+//            arr[to] = temp;
+//            from++;
+//            to--;
+//        }
+//    }
+//
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter array size: ");
+//        int n = sc.nextInt();
+//        int[] arr = new int[n];
+//        System.out.println("Enter " + n + " elements:");
+//        for (int i = 0; i < n; i++) {
+//            arr[i] = sc.nextInt();
+//        }
+//        System.out.print("Enter k (rotate left by k): ");
+//        int k = sc.nextInt();
+//
+//        k = k % n;
+//        if (k < 0) {
+//            k += n;
+//        }
+//
+//        reverse(arr, 0, k - 1);
+//        reverse(arr, k, n - 1);
+//        reverse(arr, 0, n - 1);
+//
+//        System.out.print("Array after rotation: ");
+//        for (int i = 0; i < n; i++) {
+//            System.out.print(arr[i] + " ");
+//        }
+//        System.out.println();
+//    }
+//}
+
+//Task 16
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter an odd number n: ");
+//        int n = sc.nextInt();
+//
+//        if (n <= 0 || n % 2 == 0) {
+//            System.out.println("Please enter a positive odd number.");
+//            return;
+//        }
+//
+//        int mid = n / 2;
+//        for (int i = 0; i < n; i++) {
+//            int d = Math.min(i, n - 1 - i);
+//            int first = mid - d;
+//            int last = mid + d;
+//            for (int j = 0; j <= last; j++) {
+//                if (j == first || j == last) {
+//                    System.out.print("*");
+//                } else {
+//                    System.out.print(" ");
+//                }
+//            }
+//            System.out.println();
+//        }
+//    }
+//}
+
+//Task 18
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static boolean isAnagram(String s1, String s2) {
+//        int[] count = new int[65536];
+//
+//        for (int i = 0; i < s1.length(); i++) {
+//            char c = s1.charAt(i);
+//            if (c != ' ') {
+//                count[Character.toLowerCase(c)]++;
+//            }
+//        }
+//        for (int i = 0; i < s2.length(); i++) {
+//            char c = s2.charAt(i);
+//            if (c != ' ') {
+//                count[Character.toLowerCase(c)]--;
+//            }
+//        }
+//        for (int i = 0; i < count.length; i++) {
+//            if (count[i] != 0) {
+//                return false;
+//            }
+//        }
+//        return true;
+//    }
+//
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter first string : ");
+//        String s1 = sc.nextLine();
+//        System.out.print("Enter second string: ");
+//        String s2 = sc.nextLine();
+//
+//        System.out.println("Are anagrams? " + isAnagram(s1, s2));
+//    }
+//}
+
+//Task 19
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter array size: ");
+//        int n = sc.nextInt();
+//        int[] arr = new int[n];
+//        System.out.println("Enter " + n + " elements:");
+//        for (int i = 0; i < n; i++) {
+//            arr[i] = sc.nextInt();
+//        }
+//
+//        int[] result = new int[n];
+//        int size = 0;
+//
+//        for (int i = 0; i < n; i++) {
+//            boolean found = false;
+//            for (int j = 0; j < size; j++) {
+//                if (result[j] == arr[i]) {
+//                    found = true;
+//                    break;
+//                }
+//            }
+//            if (!found) {
+//                result[size] = arr[i];
+//                size++;
+//            }
+//        }
+//
+//        System.out.print("Array without duplicates: ");
+//        for (int i = 0; i < size; i++) {
+//            System.out.print(result[i] + " ");
+//        }
+//        System.out.println();
+//    }
+//}
+
+//Task 21
+//import java.util.Scanner;
+//
+//public class Main {
+//    static int count = 0;
+//
+//    // Fast exponentiation: x^n using recursion
+//    public static long power(long x, int n) {
+//        if (n == 0) {
+//            return 1;
+//        }
+//        if (n == 1) {
+//            return x;
+//        }
+//        long half = power(x, n / 2);
+//        long result = half * half;
+//        count++;
+//        if (n % 2 == 1) {
+//            result = result * x;
+//            count++;
+//        }
+//        return result;
+//    }
+//
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter base x: ");
+//        long x = sc.nextLong();
+//        System.out.print("Enter power n: ");
+//        int n = sc.nextInt();
+//
+//        count = 0;
+//        System.out.println(x + "^" + n + " = " + power(x, n));
+//        System.out.println("Multiplications performed: " + count);
+//
+//        count = 0;
+//        System.out.println(x + "^30 = " + power(x, 30));
+//        System.out.println("Multiplications for n = 30: " + count);
+//    }
+//}
+
+//Task 22
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        int[][] m = new int[3][3];
+//
+//        System.out.println("Enter the 3x3 matrix (9 numbers):");
+//        for (int i = 0; i < 3; i++) {
+//            for (int j = 0; j < 3; j++) {
+//                m[i][j] = sc.nextInt();
+//            }
+//        }
+//
+//        System.out.println("\nTranspose of the matrix:");
+//        for (int i = 0; i < 3; i++) {
+//            for (int j = 0; j < 3; j++) {
+//                System.out.print(m[j][i] + "\t");
+//            }
+//            System.out.println();
+//        }
+//
+//        boolean symmetric = true;
+//        for (int i = 0; i < 3; i++) {
+//            for (int j = 0; j < 3; j++) {
+//                if (m[i][j] != m[j][i]) {
+//                    symmetric = false;
+//                }
+//            }
+//        }
+//        System.out.println("\nIs the matrix symmetric? " + symmetric);
+//    }
+//}
+
+//Task 23
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static String toBinaryLoop(int n) {
+//        if (n == 0) {
+//            return "0";
+//        }
+//        String binary = "";
+//        while (n > 0) {
+//            binary = (n % 2) + binary;
+//            n = n / 2;
+//        }
+//        return binary;
+//    }
+//
+//    public static String toBinaryRecursive(int n) {
+//        if (n < 2) {
+//            return "" + n;
+//        }
+//        return toBinaryRecursive(n / 2) + (n % 2);
+//    }
+//
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter a non-negative decimal number: ");
+//        int n = sc.nextInt();
+//
+//        if (n < 0) {
+//            System.out.println("Please enter a non-negative number.");
+//            return;
+//        }
+//        System.out.println("Binary (loop)      : " + toBinaryLoop(n));
+//        System.out.println("Binary (recursion) : " + toBinaryRecursive(n));
+//    }
+//}
+
+//Task 25
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter a string: ");
+//        String s = sc.nextLine();
+//
+//        int[] count = new int[65536];
+//        for (int i = 0; i < s.length(); i++) {
+//            count[s.charAt(i)]++;
+//        }
+//
+//        for (int i = 0; i < s.length(); i++) {
+//            if (count[s.charAt(i)] == 1) {
+//                System.out.println("First non-repeating: " + s.charAt(i));
+//                return;
+//            }
+//        }
+//        System.out.println("First non-repeating: none");
+//    }
+//}
+
+//Task 26
+//public class Main {
+//    public static boolean isArmstrong(int num) {
+//        int digits = 0;
+//        for (int t = num; t > 0; t /= 10) {
+//            digits++;
+//        }
+//
+//        int sum = 0;
+//        for (int t = num; t > 0; t /= 10) {
+//            int d = t % 10;
+//            int p = 1;
+//            for (int k = 0; k < digits; k++) {
+//                p = p * d;
+//            }
+//            sum += p;
+//        }
+//        return sum == num;
+//    }
+//
+//    public static void main() {
+//        System.out.println("Armstrong numbers between 1 and 1000:");
+//        for (int i = 1; i <= 1000; i++) {
+//            if (isArmstrong(i)) {
+//                System.out.print(i + " ");
+//            }
+//        }
+//        System.out.println();
+//    }
+//}
+
+//Task 28
+//import java.util.Scanner;
+//
+//public class Main {
+//    // "aaabbc" -> "a3b2c1"
+//    public static String compress(String s) {
+//        StringBuilder sb = new StringBuilder();
+//        int i = 0;
+//        while (i < s.length()) {
+//            char c = s.charAt(i);
+//            int count = 0;
+//            while (i < s.length() && s.charAt(i) == c) {
+//                count++;
+//                i++;
+//            }
+//            sb.append(c).append(count);
+//        }
+//        return sb.toString();
+//    }
+//
+//    // "a3b2c1" -> "aaabbc"
+//    public static String decompress(String s) {
+//        StringBuilder sb = new StringBuilder();
+//        int i = 0;
+//        while (i < s.length()) {
+//            char c = s.charAt(i);
+//            i++;
+//            int count = 0;
+//            while (i < s.length() && Character.isDigit(s.charAt(i))) {
+//                count = count * 10 + (s.charAt(i) - '0');
+//                i++;
+//            }
+//            for (int k = 0; k < count; k++) {
+//                sb.append(c);
+//            }
+//        }
+//        return sb.toString();
+//    }
+//
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter a string (letters only): ");
+//        String s = sc.nextLine();
+//
+//        String compressed = compress(s);
+//        System.out.println("Compressed   : " + compressed);
+//        System.out.println("Decompressed : " + decompress(compressed));
+//    }
+//}
+
+//Task 30
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter n (numbers are from 1 to n): ");
+//        int n = sc.nextInt();
+//
+//        int[] arr = new int[n - 1];
+//        System.out.println("Enter the " + (n - 1) + " numbers:");
+//        for (int i = 0; i < n - 1; i++) {
+//            arr[i] = sc.nextInt();
+//        }
+//
+//        int xor = 0;
+//        for (int i = 1; i <= n; i++) {
+//            xor ^= i;
+//        }
+//        for (int i = 0; i < n - 1; i++) {
+//            xor ^= arr[i];
+//        }
+//
+//        System.out.println("Missing number = " + xor);
+//    }
+//}
+
+//Task 31
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter number of rows: ");
+//        int n = sc.nextInt();
+//
+//        int[][] tri = new int[n][];
+//        for (int i = 0; i < n; i++) {
+//            tri[i] = new int[i + 1];
+//            tri[i][0] = 1;
+//            tri[i][i] = 1;
+//            for (int j = 1; j < i; j++) {
+//                tri[i][j] = tri[i - 1][j - 1] + tri[i - 1][j];
+//            }
+//        }
+//
+//        for (int i = 0; i < n; i++) {
+//            for (int s = 0; s < n - 1 - i; s++) {
+//                System.out.print("  ");
+//            }
+//            for (int j = 0; j <= i; j++) {
+//                System.out.printf("%4d", tri[i][j]);
+//            }
+//            System.out.println();
+//        }
+//    }
+//}
+
+//Task 33
+//import java.util.Scanner;
+//
+//public class Main {
+//    static int count = 0;
+//
+//    public static void permute(String prefix, String rest) {
+//        if (rest.length() == 0) {
+//            count++;
+//            System.out.println(count + ". " + prefix);
+//            return;
+//        }
+//        for (int i = 0; i < rest.length(); i++) {
+//            // Fix one character and permute the remaining ones
+//            String remaining = rest.substring(0, i) + rest.substring(i + 1);
+//            permute(prefix + rest.charAt(i), remaining);
+//        }
+//    }
+//
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter a string (distinct characters): ");
+//        String s = sc.nextLine();
+//
+//        System.out.println("All permutations of " + s + ":");
+//        permute("", s);
+//        System.out.println("Total permutations = " + count);
+//    }
+//}
+
+//Task 35
+//import java.util.Scanner;
+//
+//public class Main {
+//    static int steps = 0;
+//    public static int binarySearch(int[] arr, int key) {
+//        int low = 0, high = arr.length - 1;
+//        steps = 0;
+//        while (low <= high) {
+//            steps++;
+//            int mid = (low + high) / 2;
+//            if (arr[mid] == key) {
+//                return mid;
+//            } else if (arr[mid] < key) {
+//                low = mid + 1;
+//            } else {
+//                high = mid - 1;
+//            }
+//        }
+//        return -1;
+//    }
+//
+//    public static int firstOccurrence(int[] arr, int key) {
+//        int low = 0, high = arr.length - 1, result = -1;
+//        steps = 0;
+//        while (low <= high) {
+//            steps++;
+//            int mid = (low + high) / 2;
+//            if (arr[mid] == key) {
+//                result = mid;
+//                high = mid - 1;
+//            } else if (arr[mid] < key) {
+//                low = mid + 1;
+//            } else {
+//                high = mid - 1;
+//            }
+//        }
+//        return result;
+//    }
+//
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        int[] arr1 = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};
+//        int[] arr2 = {1, 2, 4, 4, 4, 4, 7, 9, 9, 15};
+//
+//        System.out.print("Search in arr1 (no duplicates): ");
+//        int key1 = sc.nextInt();
+//        int index = binarySearch(arr1, key1);
+//        System.out.println("Index = " + index + ", steps = " + steps);
+//
+//        System.out.print("Search in arr2 (has duplicates): ");
+//        int key2 = sc.nextInt();
+//        index = firstOccurrence(arr2, key2);
+//        System.out.println("First index = " + index + ", steps = " + steps);
+//    }
+//}
+
+//Task 36
+//import java.util.Arrays;
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter a string: ");
+//        String s = sc.nextLine();
+//
+//        int[] last = new int[65536];
+//        Arrays.fill(last, -1);
+//        int start = 0, bestStart = 0, bestLen = 0;
+//
+//        for (int i = 0; i < s.length(); i++) {
+//            char c = s.charAt(i);
+//            if (last[c] >= start) start = last[c] + 1;
+//            last[c] = i;
+//            if (i - start + 1 > bestLen) {
+//                bestLen = i - start + 1;
+//                bestStart = start;
+//            }
+//        }
+//        System.out.println("Substring: \"" + s.substring(bestStart, bestStart + bestLen) + "\"");
+//        System.out.println("Length: " + bestLen);
+//    }
+//}
+//Task 38
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter rows (n): ");
+//        int n = sc.nextInt();
+//        System.out.print("Enter columns (m): ");
+//        int m = sc.nextInt();
+//
+//        int[][] a = new int[n][m];
+//        System.out.println("Enter the matrix elements:");
+//        for (int i = 0; i < n; i++) {
+//            for (int j = 0; j < m; j++) {
+//                a[i][j] = sc.nextInt();
+//            }
+//        }
+//
+//        int top = 0, bottom = n - 1, left = 0, right = m - 1;
+//        System.out.print("Spiral order: ");
+//
+//        while (top <= bottom && left <= right) {
+//            for (int j = left; j <= right; j++) {
+//                System.out.print(a[top][j] + " ");
+//            }
+//            top++;
+//            for (int i = top; i <= bottom; i++) {
+//                System.out.print(a[i][right] + " ");
+//            }
+//            right--;
+//            if (top <= bottom) {
+//                for (int j = right; j >= left; j--) {
+//                    System.out.print(a[bottom][j] + " ");
+//                }
+//                bottom--;
+//            }
+//            if (left <= right) {
+//                for (int i = bottom; i >= top; i--) {
+//                    System.out.print(a[i][left] + " ");
+//                }
+//                left++;
+//            }
+//        }
+//        System.out.println();
+//    }
+//}
+
+//Task 40
+//import java.util.Scanner;
+//
+//public class Main {
+//    static int moves = 0;
+//
+//    public static void hanoi(int n, char from, char to, char via) {
+//        if (n == 0) {
+//            return;
+//        }
+//        hanoi(n - 1, from, via, to);
+//        moves++;
+//        System.out.println("Move disk " + n + " from " + from + " to " + to);
+//        hanoi(n - 1, via, to, from);
+//    }
+//
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter number of disks: ");
+//        int n = sc.nextInt();
+//
+//        hanoi(n, 'A', 'C', 'B');
+//
+//        int expected = (1 << n) - 1;      // 2^n - 1
+//        System.out.println("\nTotal moves     : " + moves);
+//        System.out.println("Expected 2^n - 1: " + expected);
+//        System.out.println("Verified        : " + (moves == expected));
+//    }
+//}
+
+//Task 42
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//
+//        System.out.print("Size of first sorted array: ");
+//        int n = sc.nextInt();
+//        int[] a = new int[n];
+//        System.out.println("Enter " + n + " sorted elements:");
+//        for (int i = 0; i < n; i++) {
+//            a[i] = sc.nextInt();
+//        }
+//
+//        System.out.print("Size of second sorted array: ");
+//        int m = sc.nextInt();
+//        int[] b = new int[m];
+//        System.out.println("Enter " + m + " sorted elements:");
+//        for (int i = 0; i < m; i++) {
+//            b[i] = sc.nextInt();
+//        }
+//
+//        int[] merged = new int[n + m];
+//        int i = 0, j = 0, k = 0;
+//
+//        // Always take the smaller front element - O(n + m)
+//        while (i < n && j < m) {
+//            if (a[i] <= b[j]) {
+//                merged[k++] = a[i++];
+//            } else {
+//                merged[k++] = b[j++];
+//            }
+//        }
+//        while (i < n) {
+//            merged[k++] = a[i++];
+//        }
+//        while (j < m) {
+//            merged[k++] = b[j++];
+//        }
+//
+//        System.out.print("Merged array: ");
+//        for (int x = 0; x < merged.length; x++) {
+//            System.out.print(merged[x] + " ");
+//        }
+//        System.out.println();
+//    }
+//}
+
+//Task 44
+//public class Main {
+//    static final int N = 6;
+//    static int[] pos = new int[N];
+//    static int[] firstSolution = null;
+//    static int count = 0;
+//
+//    public static boolean isSafe(int row, int col) {
+//        for (int r = 0; r < row; r++) {
+//            if (pos[r] == col || Math.abs(pos[r] - col) == row - r) {
+//                return false;
+//            }
+//        }
+//        return true;
+//    }
+//
+//    public static void solve(int row) {
+//        if (row == N) {
+//            count++;
+//            if (firstSolution == null) {
+//                firstSolution = pos.clone();
+//            }
+//            return;
+//        }
+//        for (int col = 0; col < N; col++) {
+//            if (isSafe(row, col)) {
+//                pos[row] = col;
+//                solve(row + 1);
+//            }
+//        }
+//    }
+//
+//    public static void main() {
+//        solve(0);
+//        System.out.println("N = " + N);
+//        System.out.println("Total number of solutions: " + count);
+//        System.out.println("\nOne valid board:");
+//        for (int i = 0; i < N; i++) {
+//            for (int j = 0; j < N; j++) {
+//                System.out.print(firstSolution[i] == j ? "Q " : ". ");
+//            }
+//            System.out.println();
+//        }
+//    }
+//}
+
+//Task 46
+//import java.util.Scanner;
+//
+//public class Main {
+//    public static void main() {
+//        Scanner sc = new Scanner(System.in);
+//        System.out.print("Enter array size: ");
+//        int n = sc.nextInt();
+//        int[] a = new int[n];
+//        System.out.println("Enter " + n + " elements:");
+//        for (int i = 0; i < n; i++) {
+//            a[i] = sc.nextInt();
+//        }
+//
+//        int best = a[0], current = a[0];
+//        int start = 0, end = 0, tempStart = 0;
+//
+//        for (int i = 1; i < n; i++) {
+//            if (current < 0) {
+//                current = a[i];
+//                tempStart = i;
+//            } else {
+//                current += a[i];
+//            }
+//            if (current > best) {
+//                best = current;
+//                start = tempStart;
+//                end = i;
+//            }
+//        }
+//
+//        System.out.println("Maximum subarray sum = " + best);
+//        System.out.println("Start index = " + start + ", End index = " + end);
+//    }
+//}
+
+//Task 48
+//public class Main {
+//
+//    public static boolean hasAllDigits(int[] values) {
+//        boolean[] seen = new boolean[10];
+//        for (int v : values) {
+//            if (v < 1 || v > 9 || seen[v]) {
+//                return false;
+//            }
+//            seen[v] = true;
+//        }
+//        return true;
+//    }
+//
+//    public static boolean isValidSudoku(int[][] g) {
+//        // Check every row and every column
+//        for (int i = 0; i < 9; i++) {
+//            int[] row = new int[9];
+//            int[] col = new int[9];
+//            for (int j = 0; j < 9; j++) {
+//                row[j] = g[i][j];
+//                col[j] = g[j][i];
+//            }
+//            if (!hasAllDigits(row)) {
+//                System.out.println("Problem found in row " + (i + 1));
+//                return false;
+//            }
+//            if (!hasAllDigits(col)) {
+//                System.out.println("Problem found in column " + (i + 1));
+//                return false;
+//            }
+//        }
+//
+//        for (int br = 0; br < 9; br += 3) {
+//            for (int bc = 0; bc < 9; bc += 3) {
+//                int[] box = new int[9];
+//                int k = 0;
+//                for (int i = 0; i < 3; i++) {
+//                    for (int j = 0; j < 3; j++) {
+//                        box[k++] = g[br + i][bc + j];
+//                    }
+//                }
+//                if (!hasAllDigits(box)) {
+//                    System.out.println("Problem in 3x3 box at row " + (br + 1)
+//                            + ", column " + (bc + 1));
+//                    return false;
+//                }
+//            }
+//        }
+//        return true;
+//    }
+//
+//    public static void main() {
+//        int[][] grid = {
+//            {5, 3, 4, 6, 7, 8, 9, 1, 2},
+//            {6, 7, 2, 1, 9, 5, 3, 4, 8},
+//            {1, 9, 8, 3, 4, 2, 5, 6, 7},
+//            {8, 5, 9, 7, 6, 1, 4, 2, 3},
+//            {4, 2, 6, 8, 5, 3, 7, 9, 1},
+//            {7, 1, 3, 9, 2, 4, 8, 5, 6},
+//            {9, 6, 1, 5, 3, 7, 2, 8, 4},
+//            {2, 8, 7, 4, 1, 9, 6, 3, 5},
+//            {3, 4, 5, 2, 8, 6, 1, 7, 9}
+//        };
+//
+//        System.out.println("Test 1 (correct grid): " + isValidSudoku(grid));
+//
+//        grid[0][0] = 3;     // create a duplicate in the first row
+//        System.out.println("Test 2 (changed grid): " + isValidSudoku(grid));
+//    }
+//}
+
+//Task 50
+//public class Main {
+//    public static void main() {
+//        int[] digits = new int[100];
+//        digits[0] = 1;
+//        int size = 1;
+//
+//
+//        for (int f = 2; f <= 50; f++) {
+//            int carry = 0;
+//            for (int i = 0; i < size; i++) {
+//                int product = digits[i] * f + carry;
+//                digits[i] = product % 10;
+//                carry = product / 10;
+//            }
+//            while (carry > 0) {
+//                digits[size] = carry % 10;
+//                size++;
+//                carry = carry / 10;
+//            }
+//        }
+//
+//        System.out.print("50! = ");
+//        for (int i = size - 1; i >= 0; i--) {
+//            System.out.print(digits[i]);
+//        }
+//        System.out.println();
+//        System.out.println("Number of digits: " + size);
+//    }
+//}
