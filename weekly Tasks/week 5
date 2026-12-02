@@ -1,0 +1,279 @@
+// ===== Task 1  (save as Task1.java) =====
+class Learners{
+    String pupilName;
+    public Learners(String pupilName) {
+        this.pupilName = pupilName;
+    }
+}
+class Instructor{
+    void showLearner(Learners p){
+        System.out.println(p.pupilName);
+    }
+}
+public class Task1{
+    static void main(String[] args) {
+        Learners stud = new Learners("Zara");
+        Instructor tutor = new Instructor();
+        tutor.showLearner(stud);
+    }
+}
+ 
+ 
+ 
+// ===== Task 2  (save as Task2.java) =====
+class Motor{
+    void ignite(){
+        System.out.println("Engine has been switched on");
+    }
+}
+class Vehicle{
+    private Motor eng = new Motor();
+ 
+    public Vehicle(Motor eng) {
+        this.eng = eng;
+    }
+ 
+    void cruise(Motor engUnit){
+        eng.ignite();
+        System.out.println("Car is Running");
+    }
+}
+public class Task2 {
+    static void main(String[] args) {
+        Motor motorObj = new Motor();
+        Vehicle auto = new Vehicle(motorObj);
+        auto.cruise(motorObj);
+    }
+}
+ 
+ 
+ 
+// ===== Task 3  (save as Task3.java) =====
+public class Task3 {
+}
+ 
+ 
+ 
+// ===== Task 4  (save as Task1.java)  [folder: assignment lab 5 tasks] =====
+class WeekDay {
+ 
+    private String dayNow;
+    private String[] dayNames = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+ 
+    public WeekDay(String dayNow) {
+        this.dayNow = dayNow;
+    }
+ 
+    public void updateDay(String dayNow) {
+        this.dayNow = dayNow;
+    }
+ 
+    public void showDay() {
+        System.out.println("Day is: " + dayNow);
+    }
+ 
+    public String fetchDay() {
+        return dayNow;
+    }
+ 
+    private int locateIndex() {
+        for (int p = 0; p < dayNames.length; p++) {
+            if (dayNames[p].equalsIgnoreCase(dayNow)) {
+                return p;
+            }
+        }
+        return -1;
+    }
+ 
+    public String followingDay() {
+        int p = locateIndex();
+        if (p == -1) {
+            return "Invalid day";
+        }
+        return dayNames[(p + 1) % 7];
+    }
+ 
+    public String priorDay() {
+        int p = locateIndex();
+        if (p == -1) {
+            return "Invalid day";
+        }
+        return dayNames[(p + 6) % 7];
+    }
+ 
+    public String offsetDay(int jump) {
+        int p = locateIndex();
+        if (p == -1) {
+            return "Invalid day";
+        }
+        int landing = ((p + jump) % 7 + 7) % 7;
+        return dayNames[landing];
+    }
+}
+ 
+public class Task1 {
+    public static void main(String[] args) {
+        WeekDay cal = new WeekDay("Tue");
+ 
+        cal.showDay();
+        System.out.println("Next day: " + cal.followingDay());
+        System.out.println("Previous day: " + cal.priorDay());
+        System.out.println("Tue + 4 days = " + cal.offsetDay(4));
+ 
+        cal.updateDay("Sat");
+        cal.showDay();
+        System.out.println("Current day (getDay): " + cal.fetchDay());
+        System.out.println("Sat + 9 days = " + cal.offsetDay(9));
+    }
+}
+ 
+ 
+ 
+// ===== Task 5  (save as Task2.java)  [folder: assignment lab 5 tasks] =====
+import java.util.Scanner;
+ 
+class IceCream {
+ 
+    private String tasteName;
+    private int scoopQty;
+    private String coneKind;
+    private int payable;
+ 
+    public IceCream() {
+        this("Vanilla", 1, "Sugar");
+    }
+ 
+    public IceCream(String tasteName, int scoopQty, String coneKind) {
+        this.tasteName = tasteName;
+        this.scoopQty = scoopQty;
+        this.coneKind = coneKind;
+ 
+        payable = scoopQty * 110;
+        if (coneKind.equalsIgnoreCase("Waffle")) {
+            payable = payable + 30;
+        }
+    }
+ 
+    public void showReceipt() {
+        System.out.println("\n--- Your Order ---");
+        System.out.println("Flavor    : " + tasteName);
+        System.out.println("Scoops    : " + scoopQty);
+        System.out.println("Cone type : " + coneKind);
+        System.out.println("Price     : Rs. " + payable);
+    }
+}
+ 
+public class Task2 {
+    public static void main(String[] args) {
+        Scanner kb = new Scanner(System.in);
+ 
+        System.out.println("Welcome to Gelato Palace!");
+        System.out.println("Flavors:");
+        System.out.println("1. Chocolate");
+        System.out.println("2. Vanilla");
+        System.out.println("3. Strawberry");
+        System.out.println("4. Peach");
+        System.out.println("5. Pistachio");
+        System.out.println("6. Caramel Swirl");
+        System.out.println("7. Coffee");
+        System.out.print("Choose flavor (1-7): ");
+        int tasteNo = kb.nextInt();
+ 
+        String tasteStr;
+        switch (tasteNo) {
+            case 1: tasteStr = "Chocolate"; break;
+            case 2: tasteStr = "Vanilla"; break;
+            case 3: tasteStr = "Strawberry"; break;
+            case 4: tasteStr = "Peach"; break;
+            case 5: tasteStr = "Pistachio"; break;
+            case 6: tasteStr = "Caramel Swirl"; break;
+            case 7: tasteStr = "Coffee"; break;
+            default:
+                System.out.println("Invalid flavor, using Vanilla.");
+                tasteStr = "Vanilla";
+        }
+ 
+        System.out.print("How many scoops? ");
+        int qty = kb.nextInt();
+        if (qty < 1) {
+            System.out.println("Scoops cannot be less than 1, setting it to 1.");
+            qty = 1;
+        }
+ 
+        System.out.println("Cone type: 1. Sugar   2. Waffle");
+        System.out.print("Choose cone (1 or 2): ");
+        int coneNo = kb.nextInt();
+ 
+        String coneStr;
+        if (coneNo == 2) {
+            coneStr = "Waffle";
+        } else {
+            coneStr = "Sugar";
+        }
+ 
+        IceCream order1 = new IceCream(tasteStr, qty, coneStr);
+        order1.showReceipt();
+ 
+        System.out.println("\nDefault ice cream (no arguments):");
+        IceCream order0 = new IceCream();
+        order0.showReceipt();
+ 
+        kb.close();
+    }
+}
+ 
+ 
+ 
+// ===== Task 6  (save as Task3.java)  [folder: assignment lab 5 tasks] =====
+class Item {
+ 
+    private String nm;
+    private int cost;
+    private int stock;
+ 
+    private static int made = 0;
+ 
+    public Item() {
+        nm = "Unknown";
+        cost = 0;
+        stock = 0;
+        incrementCount();
+    }
+ 
+    public Item(String nm, int cost, int stock) {
+        this.nm = nm;
+        this.cost = cost;
+        this.stock = stock;
+        incrementCount();
+    }
+ 
+    public void showInfo() {
+        System.out.println("Name: " + nm + ", Price: " + cost + ", Quantity: " + stock);
+    }
+ 
+    public static void incrementCount() {
+        made++;
+    }
+ 
+    public static int getTotalItems() {
+        return made;
+    }
+}
+ 
+public class Task3 {
+    public static void main(String[] args) {
+        Item prod1 = new Item("Ruler", 25, 90);
+        Item prod2 = new Item("Diary", 340, 15);
+        Item prod3 = new Item("Lunchbox", 1800, 12);
+        Item prod4 = new Item("Stapler", 450, 20);
+        Item prod5 = new Item();
+ 
+        prod1.showInfo();
+        prod2.showInfo();
+        prod3.showInfo();
+        prod4.showInfo();
+        prod5.showInfo();
+ 
+        System.out.println("Total products created: " + Item.getTotalItems());
+    }
+}
