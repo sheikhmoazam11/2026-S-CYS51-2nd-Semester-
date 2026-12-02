@@ -1,0 +1,91 @@
+// ===== Task 1  (save as Task_01.java) =====
+public class Task_01 {
+    public static void main(String[] args) {
+        int outcome = 25*80 - 23%6 + 600/24;
+        System.out.println(outcome);
+    }
+}
+ 
+ 
+ 
+// ===== Task 2  (save as Task_02.java) =====
+import java.io.*;
+import java.io.IOException;
+import java.util.Scanner;
+ 
+public class Task_02 {
+    public static void main(String[] args) throws IOException {
+        Scanner scan = new Scanner(System.in);
+        FileWriter csvOut = new FileWriter("ClassResults.csv");
+        csvOut.write("Student name, Roll no, Obtained Marks, Total marks, Percentage, Grade, Status\n");
+        System.out.println("Enter number of students: ");
+        int n = scan.nextInt();
+        for (int s = 1; s <= n; s++){
+            System.out.println("Enter name: ");
+            String sname = scan.next();
+            scan.nextLine();
+            System.out.println("Enter Roll no: ");
+            int rno = scan.nextInt();
+            System.out.println("Enter Obtained marks: ");
+            double got = scan.nextDouble();
+            System.out.println("Enter total marks: ");
+            double outOf = scan.nextDouble();
+            double perc = (got/outOf) * 100;
+            System.out.println("Percentage: "+perc);
+            String lg;
+            if (perc >= 90){
+                lg = "A";
+                System.out.println("Grade: "+lg);
+            }
+            else if (perc >= 80) {
+                lg = "B";
+                System.out.println("Grade: "+lg);
+            }
+            else if (perc >= 70) {
+                lg = "C";
+                System.out.println("Grade: "+lg);
+            }
+            else if (perc >= 60) {
+                lg = "D";
+                System.out.println("Grade: "+lg);
+            }
+            else if (perc >= 50) {
+                lg = "E";
+                System.out.println("Grade: "+lg);
+            }
+            else {
+                lg = "F";
+                System.out.println("Grade: "+lg);
+            }
+            String res;
+            if (perc > 50){
+                res = "FAIL";
+                System.out.println("Status: "+res);
+            }
+            else {
+                res = "PASS";
+                System.out.println("Status: "+res);
+            }
+            csvOut.write(sname+","+rno+","+got+","+outOf+","+perc+","+lg+","+res+"\n");
+        }
+        csvOut.close();
+    }
+}
+ 
+ 
+ 
+// ===== Task 3  (save as Task_03.java) =====
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+ 
+public class Task_03 {
+    public static void main(String[] args) throws FileNotFoundException {
+        File dataF = new File("ClassResults.csv");
+        Scanner sc = new Scanner(dataF);
+        while (sc.hasNextLine()){
+            System.out.println(sc.nextLine());
+        }
+        sc.close();
+    }
+}
