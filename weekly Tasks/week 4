@@ -1,0 +1,413 @@
+// ===== Task 1  (save as Task1.java) =====
+class rec{
+    public String getFirstStudent() {
+        return stuOne;
+    }
+ 
+    public void setFirstStudent(String n1) {
+        stuOne = n1;
+    }
+ 
+    public String getSecondStudent() {
+        return stuTwo;
+    }
+ 
+    public void setSecondStudent(String n2) {
+        stuTwo = n2;
+    }
+ 
+    public int getIdOne() {
+        return rollOne;
+    }
+ 
+    public void setIdOne(int r1) {
+        this.rollOne = r1;
+    }
+ 
+    public int getIdTwo() {
+        return rollTwo;
+    }
+ 
+    public void setIdTwo(int r2) {
+        this.rollTwo = r2;
+    }
+ 
+    private String stuOne;
+    private String stuTwo;
+    private int rollOne;
+    private int rollTwo;
+}
+public class Task1{
+    static void main(String[] args) {
+        rec nameBox = new rec();
+        nameBox.setFirstStudent("Hamza Qureshi");
+        nameBox.setSecondStudent("Farhan ");
+        System.out.println(nameBox.getFirstStudent());
+        System.out.println(nameBox.getSecondStudent());
+        rec rollBox = new rec();
+        rollBox.setIdOne(23);
+        rollBox.setIdTwo(71);
+        System.out.println(rollBox.getIdOne());
+        System.out.println(rollBox.getIdTwo());
+    }
+}
+ 
+ 
+ 
+// ===== Task 2  (save as Task2.java) =====
+class learner{
+    public String getLearnerName() {
+        return scholarName;
+    }
+    public void setLearnerName(String scholarName) {
+        this.scholarName = scholarName;
+    }
+    public int getLearnerAge() {
+        return scholarAge;
+    }
+    public void setLearnerAge(int scholarAge) {
+        this.scholarAge = scholarAge;
+    }
+    public learner(String scholarName, int scholarAge) {
+        this.scholarName = scholarName;
+        this.scholarAge = scholarAge;
+    }
+    private String scholarName;
+    private int scholarAge;
+}
+public class Task2 {
+    static void main(String[] args) {
+        learner pupil = new learner("Hamza Qureshi", 20);
+        System.out.println(pupil.getLearnerName());
+        System.out.println(pupil.getLearnerAge());
+    }
+}
+ 
+ 
+ 
+// ===== Task 3  (save as Task3.java) =====
+import java.util.Scanner;
+class resultCard {
+    private String rollId;
+    private int[] points;
+    private String[] subjectList = {"Urdu", "Physics", "PF", "DSA", "COAL"};
+    public resultCard(String rollId, int[] points) {
+        this.rollId = rollId;
+        this.points = points;
+    }
+    public String getSeatNo() {
+        return rollId;
+    }
+    public void setSeatNo(String rollId) {
+        this.rollId = rollId;
+    }
+    public int[] getScores() {
+        return points;
+    }
+    public void setScores(int[] points) {
+        this.points = points;
+    }
+    void showSheet() {
+        System.out.println("\nResult for Roll No: " + rollId);
+        int grandTotal = 0;
+        for (int j = 0; j < points.length; j++) {
+            System.out.println(subjectList[j] + " = " + points[j] + "/100");
+            grandTotal += points[j];
+        }
+        System.out.println("Total = " + grandTotal + "/500");
+    }
+}
+public class Task3 {
+    public static void main(String[] args) {
+        Scanner scn = new Scanner(System.in);
+        System.out.println("How many students?");
+        int numStudents = scn.nextInt();
+        for (int s = 0; s < numStudents; s++) {
+            scn.nextLine();
+            System.out.println("Enter Roll Number of Student " + (s + 1) + ":");
+            String rollId = scn.nextLine();
+            int[] marksArr = new int[5];
+            for (int j = 0; j < 5; j++){
+                System.out.println("Enter marks for " +
+                        new String[]{"Urdu", "Physics", "PF", "DSA", "COAL"}[j] + ":");
+                marksArr[j] = scn.nextInt();
+            }
+            resultCard report = new resultCard(rollId, marksArr);
+            report.showSheet();
+        }
+        scn.close();
+    }
+}
+ 
+ 
+ 
+// ===== Task 4  (save as Task1.java)  [folder: Assignment_Lab_4_Tasks] =====
+class ClockTime {
+    private int hh;
+    private int mm;
+    private int ss;
+ 
+    ClockTime() {
+        hh = 0;
+        mm = 0;
+        ss = 0;
+    }
+ 
+    ClockTime(int hIn, int mIn, int sIn) {
+        hh = hIn;
+        mm = mIn;
+        ss = sIn;
+    }
+ 
+    ClockTime(int totalSec) {
+        hh = totalSec / 3600;
+        totalSec = totalSec % 3600;
+        mm = totalSec / 60;
+        ss = totalSec % 60;
+    }
+ 
+    int getHrs() {
+        return hh;
+    }
+ 
+    int getMins() {
+        return mm;
+    }
+ 
+    int getSecs() {
+        return ss;
+    }
+ 
+    void setHrs(int hIn) {
+        hh = hIn;
+    }
+ 
+    void setMins(int mIn) {
+        mm = mIn;
+    }
+ 
+    void setSecs(int sIn) {
+        ss = sIn;
+    }
+ 
+    int convertToSeconds() {
+        return hh * 3600 + mm * 60 + ss;
+    }
+ 
+    int diffSeconds(ClockTime partner) {
+        int delta = partner.convertToSeconds() - convertToSeconds();
+        if (delta < 0) {
+            delta = delta * -1;
+        }
+        return delta;
+    }
+ 
+    ClockTime diffTime(ClockTime partner) {
+        int delta = diffSeconds(partner);
+        ClockTime outTime = new ClockTime(delta);
+        return outTime;
+    }
+ 
+    void display() {
+        System.out.println(hh + ":" + mm + ":" + ss);
+    }
+}
+ 
+public class Task1 {
+    public static void main(String[] args) {
+        ClockTime clockA = new ClockTime(1, 45, 10);
+        ClockTime clockB = new ClockTime(4, 20, 55);
+ 
+        System.out.print("First time: ");
+        clockA.display();
+        System.out.print("Second time: ");
+        clockB.display();
+ 
+        System.out.println("Seconds between them: " + clockA.diffSeconds(clockB));
+ 
+        ClockTime clockGap = clockA.diffTime(clockB);
+        System.out.print("Time between them: ");
+        clockGap.display();
+ 
+        ClockTime clockFromSec = new ClockTime(14000);
+        System.out.print("Time from 14000 seconds: ");
+        clockFromSec.display();
+    }
+}
+ 
+ 
+ 
+// ===== Task 5  (save as Task2.java)  [folder: Assignment_Lab_4_Tasks] =====
+import java.util.Scanner;
+ 
+class BankAccount {
+    private String custName;
+    private double money;
+ 
+    BankAccount(String nm, double startMoney) {
+        custName = nm;
+        money = startMoney;
+    }
+ 
+    void addFunds(double amtIn) {
+        money = money + amtIn;
+        System.out.println("Amount deposited");
+    }
+ 
+    void takeFunds(double amtOut) {
+        if (amtOut > money) {
+            System.out.println("Not enough balance");
+        } else {
+            money = money - amtOut;
+            System.out.println("Amount withdrawn");
+        }
+    }
+ 
+    void showDetails() {
+        System.out.println("Name: " + custName);
+        System.out.println("Balance: " + money);
+    }
+}
+ 
+public class Task2 {
+    public static void main(String[] args) {
+        Scanner kbd = new Scanner(System.in);
+ 
+        System.out.print("Enter account holder: ");
+        String typedName = kbd.nextLine();
+        System.out.print("Enter starting balance: ");
+        double openAmt = kbd.nextDouble();
+ 
+        BankAccount myAcc = new BankAccount(typedName, openAmt);
+ 
+        int pick = 0;
+        while (pick != 4) {
+            System.out.println();
+            System.out.println("1. Deposit");
+            System.out.println("2. Withdraw");
+            System.out.println("3. Check balance");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+            pick = kbd.nextInt();
+ 
+            switch (pick) {
+                case 1:
+                    System.out.print("Enter amount: ");
+                    double putVal = kbd.nextDouble();
+                    myAcc.addFunds(putVal);
+                    break;
+                case 2:
+                    System.out.print("Enter amount: ");
+                    double getVal = kbd.nextDouble();
+                    myAcc.takeFunds(getVal);
+                    break;
+                case 3:
+                    myAcc.showDetails();
+                    break;
+                case 4:
+                    System.out.println("Bye");
+                    break;
+                default:
+                    System.out.println("Wrong choice");
+            }
+        }
+    }
+}
+ 
+ 
+ 
+// ===== Task 6  (save as Task3.java)  [folder: Assignment_Lab_4_Tasks] =====
+import java.util.Random;
+import java.util.Scanner;
+ 
+class Player {
+    String label;
+    int px;
+    int py;
+ 
+    Player(String nm) {
+        label = nm;
+        px = 0;
+        py = 0;
+    }
+ 
+    boolean checkObstacle(int cx, int cy) {
+        if (cx == 3 && cy == 2) {
+            return true;
+        }
+        if (cx == -3 && cy == 2) {
+            return true;
+        }
+        if (cx == 2 && cy == 0) {
+            return true;
+        }
+        if (cx == 0 && cy == -3) {
+            return true;
+        }
+        return false;
+    }
+ 
+    void step(int dx, int dy) {
+        int tx = px + dx;
+        int ty = py + dy;
+ 
+        if (checkObstacle(tx, ty)) {
+            System.out.println(label + " encounters hurdle at (" + tx + ":" + ty + ")");
+        } else {
+            px = tx;
+            py = ty;
+        }
+    }
+ 
+    void printLocation() {
+        System.out.println(label + " is at = (" + px + " : " + py + ")");
+    }
+}
+ 
+public class Task3 {
+    public static void main(String[] args) {
+        Scanner kbd = new Scanner(System.in);
+        Random dice = new Random();
+ 
+        Player p1 = new Player("Farhan");
+        Player p2 = new Player("Saad");
+ 
+        System.out.println("Starting: Farhan's Location is = (0 : 0) Saad's Location is = (0 : 0)");
+        System.out.println("Saad has Random Movement, Farhan follows order");
+        System.out.println("(use ^ v < > and q to quit)");
+ 
+        String move = "";
+        while (!move.equals("q")) {
+            System.out.print("Farhan: Where should i go now: ");
+            move = kbd.next();
+ 
+            if (move.equals("^")) {
+                p1.step(0, 1);
+            } else if (move.equals("v")) {
+                p1.step(0, -1);
+            } else if (move.equals("<")) {
+                p1.step(-1, 0);
+            } else if (move.equals(">")) {
+                p1.step(1, 0);
+            } else if (move.equals("q")) {
+                break;
+            } else {
+                System.out.println("Wrong input");
+                continue;
+            }
+            p1.printLocation();
+ 
+            int roll = dice.nextInt(4);
+            if (roll == 0) {
+                p2.step(0, 1);
+            } else if (roll == 1) {
+                p2.step(0, -1);
+            } else if (roll == 2) {
+                p2.step(-1, 0);
+            } else {
+                p2.step(1, 0);
+            }
+            p2.printLocation();
+        }
+    }
+}
