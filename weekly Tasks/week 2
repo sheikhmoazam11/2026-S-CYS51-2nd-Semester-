@@ -1,83 +1,81 @@
-// ===== Task 1  (save as Task1.java) =====
+//Task 1 
 public class Task1 {
-    static void main(String[] args) {
-        System.out.println("Hamza Qureshi");
+   public static void main(String[] args) {
+        System.out.println("Moazam Shahzad");
     }
 }
  
  
  
-// ===== Task 2  (save as Task2.java) =====
+//Task 2  
 import java.util.Scanner;
 public class Task2 {
     public static void main(String[] args) {
-        Scanner scan = new Scanner(System.in);
+        Scanner c = new Scanner(System.in);
  
         System.out.print("Enter your name: ");
-        String pupil = scan.nextLine();
+        String Name = c.nextLine();
  
         System.out.print("Enter your roll No: ");
-        int rollNum = scan.nextInt();
+        int rollNum = c.nextInt();
  
-        System.out.println(pupil);
-        System.out.println(rollNum);
-        scan.close();
+        System.out.println(Name);
+        System.out.println(rollNum)
     }
 }
  
  
  
-// ===== Task 3  (save as Task3.java) =====
+// Task 3  
 import java.util.Scanner;
 public class Task3 {
     public static void main(String[] args) {
-        Scanner kb = new Scanner(System.in);
-        System.out.print("Enter no of Minutes");
-        int allMinutes = kb.nextInt();
-        int hourPart = allMinutes / 60;
-        int minPart = allMinutes % 60;
-        System.out.print(allMinutes + "minutes" + " " + hourPart + " " + "hours" + " " + minPart + " " + "minutes" + " ");
-        System.out.print("total hours" + (allMinutes / 60.0));
-        kb.close();
+        Scanner c = new Scanner(System.in);
+        System.out.print("Enter Minutes;");
+        int min = c.nextInt();
+        int hour = min / 60;
+        int minPart = min % 60;
+        System.out.print(min + "minutes" +  " + hour +  " + "hours"  + minPart  + "minutes" );
+        System.out.print("total hours" + (Min / 60.0));
     }
 }
  
  
  
-// ===== Task 4  (save as Task4.java) =====
+//Task 4  
 import java.util.Scanner;
 public class Task4 {
     public static void main(String[] args) {
-        Scanner inp = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         System.out.print("Enter no of Minutes");
-        int enteredMins = inp.nextInt();
-        int backupMins = enteredMins;
-        int hoursTotal = backupMins / 60;
-        int minsLeft = backupMins % 60;
-        int hoursOfDay = hoursTotal % 24;
-        System.out.println("Minutes by user" + enteredMins);
-        System.out.println("Total Minutes" + backupMins);
-        System.out.println("Totalhours" + hoursTotal);
-        System.out.println("Hours=" + hoursOfDay + " " + "Minutes=" + minsLeft);
-        inp.close();
+        int m = sc.nextInt();
+        int totalM = m;
+        int h = totalM / 60;
+        int remMin = totalM % 60;
+        int dayH = h % 24;
+        System.out.println("Minutes by user" + m);
+        System.out.println("Total Minutes" + totalM);
+        System.out.println("Totalhours" + h);
+        System.out.println("Hours=" + dayH + " " + "Minutes=" + remMin);
+    
     }
 }
  
  
  
-// ===== Task 5  (save as Array_task.java) =====
+// Task 5 
 import java.util.Scanner;
  
-public class Array_task {
+public class Task5 {
     public static void main(String[] args) {
-        Scanner scan = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         int[] arr = {3, 17, 22, 8, 31, 45, 9, 60, 14, 27, 5, 38};
-        System.out.println("Enter Start Index");
-        int lo = scan.nextInt();
-        System.out.println("Enter Stop Index");
-        int hi = scan.nextInt();
-        for (int k = lo; k <= hi; k = k + 2) {
-            System.out.println("Index" + k + "=" + " " + arr[k]);
+        System.out.println("Enter Starting Index");
+        int start = sc.nextInt();
+        System.out.println("Enter Stoping Index");
+        int stop = sc.nextInt();
+        for (int i = start; i <= stop; i += 2) {
+            System.out.println("Index" + i + "=" + " " + arr[i]);
         }
         scan.close();
     }
@@ -85,21 +83,21 @@ public class Array_task {
  
  
  
-// ===== Task 6  (save as Task5.java) =====
+//Task 6 
 import java.util.Scanner;
-public class Task5 {
+public class Task6 {
     public static void main(String[] args) {
-        Scanner term = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         int[] items = {12, 4, 36, 19, 7, 53, 28, 11, 40, 6, 33, 21};
         System.out.println("Index Start Number");
-        int fromIdx = term.nextInt();
+        int start = sc.nextInt();
         System.out.println("Index Stop Number");
-        int toIdx = term.nextInt();
+        int stop = sc.nextInt();
         System.out.println("Enter Increment number");
-        int gap = term.nextInt();
-        for (int n = fromIdx; n < toIdx; n = n + gap) {
-            System.out.println(items[n]);
+        int step = sc.nextInt();
+        for (int i = start ; i < stop ; i += step) {
+            System.out.println(items[i]);
         }
-        term.close();
+        sc.close();
     }
 }
