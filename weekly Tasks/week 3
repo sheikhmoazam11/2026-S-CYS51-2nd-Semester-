@@ -1,58 +1,55 @@
-// ===== Task 1  (save as Task1.java) =====
+// Task 1  
 public class Task1 {
-    static void main(String[] args) {
-        System.out.println("Good Day Java");
+   public static void main(String[] args) {
+        System.out.println("Hello");
     }
 }
  
  
  
-// ===== Task 2  (save as Task2.java) =====
+//Task2
 public class Task2 {
-    static class GreetMsg {
-        String runMsg() {
-            System.out.println("Good Day Java");
+    static class Msg {
+        String get() {
+            System.out.println("Java");
             return null;
         }
     }
-    void main(String[] args) {
-        GreetMsg holder = new GreetMsg();
-        String answer = holder.runMsg();
-        System.out.println(answer);
+    public static void main(String[] args) {
+        Msg m = new Msg();
+        String s = m.get();
+        System.out.println(s);
     }
 }
  
  
  
-// ===== Task 3  (save as encapsulation.java) =====
+// Task 3  
 class m{
-    private String ownerName;
-    private int ownerAge;
+    private string id ;
+    private String Name;
+    private int Age;
  
-    public String getIdCode() {
-        return nationalId;
+    public String getId() {
+        return Id;
     }
  
-    public void setIdCode(String nationalId) {
-        this.nationalId = nationalId;
+    public void setId(String Id) {
+        this.Id = Id;
     }
- 
-    private String nationalId;
 }
 public class encapsulation {
     static void main(String[] args) {
-        m entity = new m();
-        entity.setIdCode("611019876543210");
-        System.out.println(entity.getIdCode());
+        m b = new m();
+        b.setId("611019876543210");
+        System.out.println(b.getId());
     }
 }
  
  
  
-// ===== Task 4  (save as lab3.java) =====
-import org.w3c.dom.ls.LSOutput;
- 
-class greet {
+//Task 4
+ class greet {
     void sayHi(){
         System.out.println("Good Day Java");
     }
@@ -67,7 +64,7 @@ class buddies{
     }
 }
 public class lab3{
-    static void main(String[] args) {
+    public static void main(String[] args) {
         greet hello = new greet();
         hello.sayHi();
  
@@ -86,7 +83,7 @@ public class lab3{
  
  
  
-// ===== Task 5  (save as test1.java) =====
+//Task 5
 class p{
     private String holderName;
     private int holderAge;
