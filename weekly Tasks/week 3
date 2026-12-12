@@ -68,16 +68,15 @@ public class lab3{
         greet hello = new greet();
         hello.sayHi();
  
-        buddies c1 = new buddies("Farhan");
+        buddies c1 = new buddies("Moazam");
         buddies c2 = new buddies("Saad");
-        buddies c3 = new buddies("Sir Nadeem");
+        buddies c3 = new buddies("Sir ");
         buddies c4 = new buddies("Taha");
-        buddies c5 = new buddies("Maybe later");
+       
         c1.show();
         c2.show();
         c3.show();
         c4.show();
-        c5.show();
     }
 }
  
@@ -85,19 +84,19 @@ public class lab3{
  
 //Task 5
 class p{
-    private String holderName;
-    private int holderAge;
+    private String Name;
+    private int Age;
  
-    public String getIdCode() {
-        return cnicCode;
+    public String getId() {
+        return cnic;
     }
-    private String cnicCode;
+    private String cnic;
 }
  
 public class test1 {
     static void main(String[] args) {
         p person = new p();
-        person.cnicCode = "611019876543210";
-        System.out.println(person.getIdCode());
+        person.cnic = "611019876543210";
+        System.out.println(person.getId());
     }
 }
