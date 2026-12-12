@@ -1,109 +1,108 @@
-// ===== Task 1  (save as HelloWorld.java) =====
-public class HelloWorld {
-    static void main(String[] args) {
-        System.out.println("Greetings from Java!");
-    }
-}
- 
- 
- 
-// ===== Task 2  (save as Task1.java) =====
+// Task 1  
 public class Task1 {
-    static void main(String[] args) {
-        System.out.println("P");
-        System.out.println("Q");
+   public static void main(String[] args) {
+        System.out.println("Hello World");
     }
 }
  
  
  
-// ===== Task 3  (save as Task2.java) =====
+// Task 2
 public class Task2 {
-    static void main(String[] args) {
-        System.out.println("Line A\nLine B");
-        System.out.println("Student,Hamza Qureshi");
-        System.out.println("She said \"goodbye\"");
-        System.out.println("Drive: F:\\codes");
+    public static void main(String[] args) {
+        System.out.println("Hello");
+        System.out.println("World");
     }
 }
  
  
  
-// ===== Task 4  (save as Task3.java) =====
+// Task 3  
 public class Task3 {
-    static void main(String[] args) {
-        double currentAge = 23;
-        System.out.println(currentAge);
-        String learnerTitle = "Hamza Qureshi";
-        System.out.println(learnerTitle);
+   public static void main(String[] args) {
+        System.out.println("a");
+        System.out.println("b");
+        System.out.println("c");
+        System.out.println("d");
     }
 }
  
  
  
-// ===== Task 5  (save as Task4.java) =====
+//Task 4 
 public class Task4 {
-    static void main(String[] args) {
-        int alpha = 31;
-        int beta = 47;
-        System.out.println(alpha);
-        System.out.println(beta);
-        alpha = 64;
-        System.out.println(alpha);
+   public static void main(String[] args) {
+        double Age = 20;
+        System.out.println(Age);
+        String Title = "Moazam Shahzad";
+        System.out.println(Title);
     }
 }
  
  
  
-// ===== Task 6  (save as Task5.java) =====
+//  Task 5  
 public class Task5 {
-    static void main(String[] args) {
-        long hugeVal = 918273L;
-        System.out.println(hugeVal);
-        char symbol = 'z';
-        System.out.println(symbol);
+   public static void main(String[] args) {
+        int a = 31;
+        int b = 47;
+        System.out.println(a);
+        System.out.println(b);
+        a = 64;
+        System.out.println(a);
     }
 }
  
  
  
-// ===== Task 7  (save as Task6.java) =====
+// Task 6  
 public class Task6 {
-    static void main(String[] args) {
-        int limitNum = 399;
-        limitNum = limitNum + 1;
-        System.out.println(limitNum);
-        char firstChar = 'R';
-        System.out.println(firstChar);
+    public static void main(String[] args) {
+        long a = 918273L;
+        System.out.println(a);
+        char b = 'm';
+        System.out.println(b);
     }
 }
  
  
  
-// ===== Task 8  (save as Task7.java) =====
+// Task 7
 public class Task7 {
-    static void main(String[] args) {
-        double costRate = 7.45;
-        int costInt = (int) costRate;
-        int priceInt = (int) 11.60;
-        System.out.println(costInt);
-        System.out.println(priceInt);
-        int first = Integer.parseInt("52");
-        System.out.println(first);
-        int second = Integer.parseInt("38");
-        System.out.println(second);
-        int grandSum = first + second;
-        System.out.println(grandSum);
+    public static void main(String[] args) {
+        int a = 399;
+        a = a + 1;
+        System.out.println(a);
+        char b = 'R';
+        System.out.println(b);
     }
 }
  
  
  
-// ===== Task 9  (save as Task8.java) =====
+// Task 8  
 public class Task8 {
+   public static void main(String[] args) {
+        double a = 7.45;
+        int b = (int) a;
+        int c = (int) 11.60;
+        System.out.println(b);
+        System.out.println(c);
+        b = Integer.parseInt("52");
+        System.out.println(b);
+        c = Integer.parseInt("38");
+        System.out.println(c);
+        System.out.println(b+c);
+    }
+}
+ 
+ 
+ 
+//Task 9  
+public class Task9 {
     static void main(String[] args) {
-        double raised = Math.pow(5, 3);
-        System.out.println(raised);
+        double a = Math.pow(5, 3);
+        System.out.println(a);
         System.out.println(17 / 5);
         System.out.println(17.0 / 5);
     }
@@ -111,8 +110,8 @@ public class Task8 {
  
  
  
-// ===== Task 10  (save as Task9.java) =====
-public class Task9 {
+// Task 10 
+public class Task10 {
     public static void main(String[] args) {
         System.out.println(Math.sqrt(81));
         System.out.println(Math.floor(9.2));
@@ -124,33 +123,33 @@ public class Task9 {
  
  
  
-// ===== Task 11  (save as Task10.java) =====
-public class Task10 {
+// Task 11 
+public class Task11 {
     static void main(String[] args) {
-        int tally = 60;
-        tally++;
-        tally--;
-        System.out.println(tally);
+        int a = 60;
+        a++;
+        a--;
+        System.out.println(a);
     }
 }
  
  
  
-// ===== Task 12  (save as Task11.java) =====
+// Task 12 
 import java.util.Scanner;
  
-public class Task11 {
+public class Task12 {
     public static void main(String[] args) {
-        Scanner keyboard = new Scanner(System.in);
+        Scanner c = new Scanner(System.in);
  
         System.out.print("Type your name: ");
-        String personName = keyboard.nextLine();
+        String Name = c.nextLine();
  
         System.out.print("Type your age: ");
-        int personAge = keyboard.nextInt();
+        int Age = c.nextInt();
  
-        System.out.println("Welcome, " + personName + "! You have been alive for " + personAge + " years old.");
+        System.out.println("Welcome, " + Name + "! You are " + Age + " years old.");
  
-        keyboard.close();
+        c.close();
     }
 }
